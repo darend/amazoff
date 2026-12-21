@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "AmazOff",
+  "version": "0.10.0",
+  "incognito": "not_allowed",
+  "icons": {
+    "16": "icons/amazoff-16.png",
+    "32": "icons/amazoff-32.png",
+    "48": "icons/amazoff-48.png",
+    "128": "icons/amazoff-128.png"
+  },
+  "web_accessible_resources": [{
+    "resources": ["icons/amazoff-48.png"],
+    "matches": ["https://www.amazon.com/*"]
+  }],
+  "description": "Filter Amazon.com by ratings and delivery, rank by value, compare products, and track prices locally.",
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.amazon.com/s",
+        "https://www.amazon.com/s?*",
+        "https://www.amazon.com/s/*"
+      ],
+      "js": [
+        "ranking.js",
+        "preferences.js",
+        "sponsored.js",
+        "offers.js",
+        "unit-price.js",
+        "product.js",
+        "offer-checks.js",
+        "compare.js",
+        "delivery.js",
+        "search.js"
+      ],
+      "css": [
+        "search.css",
+        "sponsored.css"
+      ]
+    },
+    {
+      "matches": [
+        "https://www.amazon.com/dp/*",
+        "https://www.amazon.com/*/dp/*",
+        "https://www.amazon.com/gp/product/*",
+        "https://www.amazon.com/gp/aw/d/*"
+      ],
+      "js": [
+        "ranking.js",
+        "preferences.js",
+        "sponsored.js",
+        "offers.js",
+        "unit-price.js",
+        "product.js",
+        "offer-checks.js",
+        "compare.js",
+        "product-ads.js",
+        "history.js",
+        "digest.js"
+      ],
+      "css": [
+        "sponsored.css"
+      ]
+    }
+  ]
+}

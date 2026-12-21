@@ -1,0 +1,22 @@
+[data-af-hidden] { display: none !important; }
+[data-af-dim]:not(:hover):not(:focus-within) { opacity: .35 !important; }
+.af-score {
+  display: block;
+  margin: 6px 8px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  color: #085b51;
+  background: #e7f6f1;
+  font: 600 13px/1.45 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+#amazon-filter-bar { display:block; width:100%; margin: 12px 0; }
+
+button.af-compare {
+  position:relative; z-index:2; cursor:pointer; background:white;
+  color:#08665b; border:1px solid #abc7c1; border-radius:16px;
+  padding:5px 12px; margin:4px 8px 8px; font:600 13px/1.4 system-ui,sans-serif;
+}
+button.af-compare:hover { background:#e7f6f1; }
+button.af-compare[aria-pressed=true] { background:#08665b; color:white; }
+.af-score.af-best { background:#08665b; color:white; }
