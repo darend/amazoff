@@ -396,7 +396,9 @@
     if (bar.isConnected && !records.some(record =>
       AmazonSponsored.changed(record) ||
       [...previousFeatured].some(tile => tile.contains(record.target)) ||
-      record.type === 'characterData' && record.target.parentElement?.closest('.a-price') ||
+      record.type === 'characterData' && (record.target.parentElement?.closest('.a-price') ||
+        ((prefs.free || prefs.arrives !== 'any') && record.target.parentElement?.closest(AmazonProduct.deliverySelector) &&
+          !record.target.parentElement.closest('[id*="countdown" i], [class*="countdown" i]'))) ||
       record.type === 'childList' && record.target.closest(card) ||
       record.type === 'attributes' && record.target.closest(card) ||
       [...record.addedNodes, ...record.removedNodes].some(el =>

@@ -11,10 +11,27 @@ const AmazonOffers = (() => {
 
   const isAmazon = name => /^Amazon(?:\.com)?(?: Services)?(?:,? (?:LLC|Inc\.?))?$/i.test(name);
 
+  // Read only offer copy, including when parsing a detached product page.
+  const excluded = 'script,style,noscript,template,.a-popover-preload,.aok-hidden,[hidden]';
+  function offerText(el) {
+    if (!el || el.closest(excluded)) return '';
+    function collect(node) {
+      if (node.nodeType === 3) return node.data;
+      if (node.nodeType !== 1 || node.matches(excluded)) return '';
+      return Array.from(node.childNodes, collect).join(' ');
+    }
+    return clean(collect(el));
+  }
+
   function delivery(text) {
-    return clean(text).replace(/\s*\b(?:order within|order in the next)\b.*$/i, '')
-      .replace(/\s*\bdetails\s*$/i, '').replace(/\s+([.,])/g, '$1')
-      .replace(/(?:\s+or|\.)$/i, '').trim();
+    // Older saved cards may contain inline styles or script data.
+    if (/[{}]|@media\b|window\./i.test(text)) return '';
+    const lines = clean(text)
+      .split(/·|\bor\b(?!\s+(?:more|above|over)\b)|\s+(?=(?:fastest|free) delivery\b)/i)
+      .map(line => line.replace(/\s*\b(?:order within|order in the next)\b.*$/i, '')
+        .replace(/\s*\bdetails\s*$/i, '').trim().replace(/\s+([.,])/g, '$1').replace(/\.$/, ''))
+      .filter(Boolean);
+    return [...new Set(lines)].join(' · ');
   }
 
   function normalize(item) {
@@ -32,13 +49,7 @@ const AmazonOffers = (() => {
     function firstValid(parse, ...selectors) {
       for (const selector of selectors) {
         for (const el of root.querySelectorAll(selector)) {
-          const copy = el.cloneNode(true);
-          copy.querySelectorAll('script,style,template,.a-popover-preload,[hidden]').forEach(n => n.remove());
-          if (parse === seller) {
-            // Adjacent spans often repeat the name without any whitespace.
-            copy.querySelectorAll('span,a,div').forEach(n => n.after(' '));
-          }
-          const value = parse(copy.textContent);
+          const value = parse(offerText(el));
           if (value) return value;
         }
       }
@@ -152,7 +163,7 @@ const AmazonOffers = (() => {
   }
 
   const prime = root => !!root.querySelector("#buybox .a-icon-prime, #apex_desktop .a-icon-prime, #deliveryBlockMessage .a-icon-prime");
-  return {seller, isAmazon, delivery, normalize, read, prime, currentPrice, priceFrom, usdCents,
+  return {seller, isAmazon, offerText, delivery, normalize, read, prime, currentPrice, priceFrom, usdCents,
     safeImage, revision, offer, complete, canRefresh, snapshot};
 })();
 if (typeof module !== 'undefined') module.exports = AmazonOffers;

@@ -35,3 +35,10 @@ test('only explicit Amazon seller names qualify', () => {
   for (const name of ['Amazon','Amazon.com','Amazon.com Services LLC']) assert.ok(offers.isAmazon(name));
   for (const name of [undefined,'','Ships from Amazon','Amazon Direct Outlet','Prime']) assert.ok(!offers.isAmazon(name));
 });
+
+test('delivery keeps separate offers after countdowns and rejects old embedded styles', () => {
+  assert.equal(offers.delivery('FREE delivery Friday. Order within 4 hrs or fastest delivery Today'),
+    'FREE delivery Friday · fastest delivery Today');
+  assert.equal(offers.delivery('FREE delivery Tomorrow on $25 or more'), 'FREE delivery Tomorrow on $25 or more');
+  assert.equal(offers.normalize({delivery:'.sample{color:blue}FREE delivery Tomorrow'}).delivery, '');
+});

@@ -32,7 +32,7 @@ const results = `<main class="s-main-slot">
   <section id="mixed"><h2>Customers frequently viewed</h2>
     <div class="a-carousel-card"><span class="puis-sponsored-label-text">Sponsored</span>Paid</div>
     <div class="a-carousel-card">Organic</div></section>
-  ${card('few','Belkin Cable',5,7,'<span class="a-price"><span class="a-offscreen">$19 .99</span></span><span data-cy="sold-by">Sold by Amazon.com</span><div class="udm-primary-delivery-message">FREE delivery <b>Tomorrow 11 AM - 2 PM</b></div>')}
+  ${card('few','Belkin Cable',5,7,'<span class="a-price"><span class="a-offscreen">$19 .99</span></span><span data-cy="sold-by">Sold by Amazon.com</span><div data-cy="delivery-block"><style>.decoy{color:blue}</style><script type="application/json">{"decoy":1}</script><span hidden>decoy Today</span>FREE delivery <b>Tomorrow 11 AM - 2 PM</b></div>')}
   <div id="split-video" class="s-result-item"><div><video muted></video></div></div>
   <div id="brand-ad" class="s-result-item">
     <a href="/sspa/click?video"><video muted></video></a>
@@ -202,6 +202,19 @@ const product = `${row}<h1 id="productTitle">Anker Cable 10 ft</h1><a id="byline
     assert.deepEqual(await ids(),['many']);
     await page.locator('[name=free]').check();
     assert.deepEqual(await ids(),[]);
+    const message = page.locator('#many .udm-secondary-delivery-message');
+    await message.evaluate(el => { el.firstChild.data = 'FREE delivery Today'; });
+    await page.locator('#many').waitFor({state:'visible'});
+    await message.evaluate(el => { el.firstChild.data = 'FREE delivery Tomorrow'; });
+    await page.locator('#many').waitFor({state:'hidden'});
+    await page.locator('#many').evaluate(el => {
+      el.querySelectorAll('[class^="udm-"]').forEach(n => n.remove());
+      el.insertAdjacentHTML('beforeend', '<div data-cy="delivery-block"><span>FREE delivery Tomorrow</span><span>Fastest delivery Today</span></div>');
+    });
+    await page.locator('[name=free]').uncheck();
+    assert.deepEqual(await ids(),['many']);
+    await page.locator('[name=free]').check();
+    assert.deepEqual(await ids(),[]);
     await select('arrives','tomorrow');
     assert.deepEqual(await ids(),['many','few']);
     await select('arrives','custom');
@@ -289,6 +302,7 @@ const product = `${row}<h1 id="productTitle">Anker Cable 10 ft</h1><a id="byline
     assert.match(await comparison.innerText(), /19\.99/);
     assert.equal(await comparison.locator('tr:first-child a').count(),2);
     assert.equal(await comparison.locator('.amazon').innerText(),'Amazon.com');
+    assert.doesNotMatch(await comparison.innerText(),/decoy/);
     assert.match(await comparison.innerText(),/Tomorrow 11 AM - 2 PM/);
     assert.equal(await comparison.locator('#lookup').isChecked(),true);
     await comparison.getByText('Cable Shop',{exact:true}).waitFor();

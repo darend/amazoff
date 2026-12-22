@@ -1,11 +1,12 @@
 {
   "name": "amazoff",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "private": true,
   "scripts": {
     "test": "node --test tests/*.test.cjs",
     "test:brave": "node tests/brave.cjs"
   },
+  "license": "MIT",
   "devDependencies": {
     "playwright-core": "1.61.1"
   }

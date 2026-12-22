@@ -8,10 +8,12 @@ It works on English-language Amazon.com listings in US dollars.
 
 ## Install in Brave
 
-1. Download the **amazoff** ZIP from the [latest release](https://github.com/darend/amazoff/releases/latest) or use a copy someone shared with you. Unzip it into a folder you’ll keep.
+1. Under **Assets** on the [latest release](https://github.com/darend/amazoff/releases/latest), download the file named `amazoff-<version>.zip`. Unzip it into a folder you’ll keep.
 2. Open `brave://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder containing `manifest.json`.
-4. Refresh Amazon.com. The AmazOff toolbar appears above your search results.
+4. Refresh any open Amazon tabs and search on www.amazon.com. The AmazOff toolbar appears above your search results.
+
+If you downloaded GitHub’s source archive, choose the `extension/` folder inside it.
 
 To update, replace the files in that same folder, click **Reload** on the AmazOff card in Brave, and refresh Amazon. Updates are manual.
 
@@ -48,4 +50,8 @@ Click **+ Compare** on up to 10 products, then open **Compare** in the lower rig
 
 Settings, comparisons and price history stay in your browser profile. AmazOff has no analytics or backend service. Search filters run on the page. Opening Compare can request missing offer details from Amazon using your signed-in session, which may affect your Amazon browsing history. To stop these requests, uncheck **Check missing offers on Amazon automatically** in Compare.
 
-[How scores, delivery filters and offer checks work](docs/guide.md)
+Amazon page scripts can read information displayed in AmazOff panels, including comparisons and price history. See the [privacy notice](PRIVACY.md) for storage limits and deletion controls.
+
+[How scores, delivery filters and offer checks work](docs/guide.md) · [MIT license](LICENSE)
+
+AmazOff is an independent project. Neither Amazon nor Brave sponsors or endorses it.

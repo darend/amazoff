@@ -600,7 +600,7 @@
       autoOpen = autoBox.checked;
       setAutoOpen(autoOpen);
     });
-    launcher.addEventListener('click', () => open(launcher));
+    launcher.addEventListener('click', event => { if (event.isTrusted) open(launcher); });
 
     let history, displayedId, displayedCents, displayedRating, displayedTitle;
     function refreshDisplay() {

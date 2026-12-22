@@ -74,12 +74,14 @@ const AmazonProduct = (() => {
     return soldBy || (amazon ? 'Amazon.com' : '');
   }
 
+  const messagesSelector = '.udm-primary-delivery-message, .udm-secondary-delivery-message, .udm-fastest-delivery-message';
+  const blockSelector = '[data-cy="delivery-block"], [data-cy="delivery-recipe"]';
+  const deliverySelector = messagesSelector + ', ' + blockSelector;
+
   function cardDelivery(node) {
-    const messages = node.querySelectorAll('.udm-primary-delivery-message, .udm-secondary-delivery-message, .udm-fastest-delivery-message');
-    const block = node.querySelector('[data-cy="delivery-block"], [data-cy="delivery-recipe"]');
-    const lines = messages.length ? Array.from(messages, el => el.textContent) : [block?.textContent];
-    const delivery = [...new Set(lines.map(AmazonOffers.delivery).filter(Boolean))].join(' · ');
-    return delivery.slice(0,300);
+    const lines = Array.from(node.querySelectorAll(messagesSelector), AmazonOffers.offerText).filter(Boolean);
+    const text = lines.length ? lines.join(' · ') : AmazonOffers.offerText(node.querySelector(blockSelector));
+    return AmazonOffers.delivery(text).slice(0,300);
   }
 
   function digestItem(id,data) {
@@ -109,5 +111,5 @@ const AmazonProduct = (() => {
     return AmazonOffers.offer(fresh, Date.now());
   }
 
-  return {cardId, cardPrice, cardDelivery, fromCard, digestItem, selectedId, loadOffer};
+  return {cardId, cardPrice, deliverySelector, cardDelivery, fromCard, digestItem, selectedId, loadOffer};
 })();
